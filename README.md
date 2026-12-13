@@ -158,6 +158,47 @@ To replace one key, call `vim.keymap.set(..., { buffer = true })`.
 
 Active notes use the `RustelActive` highlight group. The default link is `IncSearch`.
 
+### Environment variables
+
+Set rustel environment variables with `vim.env` in your `init.lua`.
+The plugin passes Neovim's environment to `rustel play`.
+For example, this line requests a 2048-frame audio buffer.
+
+```lua
+vim.env.RUSTEL_LIVE_BUFFER_FRAMES = "2048"
+```
+
+Restart Neovim and run `:RustelStart` to use the setting.
+
+#### Playback settings
+
+Use string values in `vim.env`, including for numbers.
+
+| Variable | Value | What it controls |
+| --- | --- | --- |
+| `RUSTEL_LIVE_BUFFER_FRAMES` | 32–16384 frames | Requests the playback buffer size. |
+| `RUSTEL_MAX_LIVE_LATENCY_MS` | 50–5000 ms | Sets the latency ceiling. Playback stops if the output buffers more than this. |
+| `RUSTEL_CONFIG_DIR` | Directory | Sets the root for rustel settings and data. |
+| `RUSTEL_SAMPLE_CACHE` | Directory | Selects where rustel caches downloaded samples. |
+| `RUSTEL_SESSION_DIR` | Directory | Selects where `rustel play` saves session tapes. |
+| `RUSTEL_CSOUND_LIBRARY` | Shared library file | Selects the Csound library to load. |
+| `RUSTEL_VST3_PATH` | Directory list, separated like `PATH` | Replaces the standard VST3 search folders. |
+| `RUSTEL_PLUGIN_THREADS` | Worker count | Sets the number of plugin workers per audio output. Use `0` to disable the workers. |
+| `RUSTEL_PLUGIN_AUDIO_THREAD` | Plugin names separated by `;` | Runs the named plugins on the audio thread. |
+| `RUSTEL_DEBUG_CAPTURE` | WAV file path | Writes a mono diagnostic capture before master processing when playback ends. |
+
+#### Local samples
+
+For a score that uses `samples("local:")`, pass `--allow-local-samples` and the
+sample directory in the plugin's `args`. For a sample collection in `~/samples`,
+use `args = { "--allow-local-samples", vim.fn.expand("~/samples") }`.
+`RUSTEL_LOCAL_SAMPLES` sets a fallback directory for rustel's trusted sample
+loader. A score needs the directory granted by the flag.
+
+For defaults and examples, see the rustel guides for [audio devices](https://github.com/tzfm/rustel/blob/main/docs/hardware.md),
+[plugins](https://github.com/tzfm/rustel/blob/main/docs/plugins.md) and
+[CLI configuration](https://github.com/tzfm/rustel/blob/main/docs/cli.md#configuration).
+
 ## Tests
 
 Run `sh tests/run.sh`. You need Neovim and Python 3.
