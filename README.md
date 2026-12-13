@@ -187,19 +187,13 @@ Use string values in `vim.env`, including for numbers.
 | `RUSTEL_PLUGIN_AUDIO_THREAD` | Plugin names separated by `;` | Runs the named plugins on the audio thread. |
 | `RUSTEL_DEBUG_CAPTURE` | WAV file path | Writes a mono diagnostic capture before master processing when playback ends. |
 
-#### Other rustel commands and components
+#### Local samples
 
-Set installer variables in the shell where you run the installer or `rustelup`.
-
-| Variable | Used by | What it controls |
-| --- | --- | --- |
-| `RUSTEL_LOCAL_SAMPLES` | Trusted sample loader | Sets the fallback directory for a `local:` source with no path. Scores use the local sample directory granted by the host. |
-| `RUSTEL_THEME` | Studio | Selects a theme by name or file path. `--theme` takes precedence. |
-| `RUSTEL_THEME_DIR` | Studio | Selects the directory for user themes. |
-| `RUSTEL_HEADLESS` | Studio | Set to `1` to suppress opening files, folders and URLs on the desktop. |
-| `RUSTEL_NO_UPDATE_CHECK` | Interactive CLI and Studio | Any nonempty value disables the startup update check. |
-| `RUSTEL_DIR` | Installer and rustelup | Sets the installation directory. |
-| `RUSTELUP_REPO` | Installer and rustelup | Selects the GitHub release repository. The default is `tzfm/rustel`. |
+For a score that uses `samples("local:")`, pass `--allow-local-samples` and the
+sample directory in the plugin's `args`. For a sample collection in `~/samples`,
+use `args = { "--allow-local-samples", vim.fn.expand("~/samples") }`.
+`RUSTEL_LOCAL_SAMPLES` sets a fallback directory for rustel's trusted sample
+loader. A score needs the directory granted by the flag.
 
 For defaults and examples, see the rustel guides for [audio devices](https://github.com/tzfm/rustel/blob/main/docs/hardware.md),
 [plugins](https://github.com/tzfm/rustel/blob/main/docs/plugins.md) and
