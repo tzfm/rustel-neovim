@@ -158,6 +158,26 @@ To replace one key, call `vim.keymap.set(..., { buffer = true })`.
 
 Active notes use the `RustelActive` highlight group. The default link is `IncSearch`.
 
+### Audio buffer size
+
+To request a 2048-frame playback buffer each time you use Neovim, add this line to your `init.lua`.
+
+```lua
+vim.env.RUSTEL_LIVE_BUFFER_FRAMES = "2048"
+```
+
+You can also set the buffer size in the plugin's `args`. In the lazy.nvim
+example above, change `opts = {}` to `opts = { args = { "--buffer-frames", "2048" } }`.
+If you configure the plugin with `setup`, add `args` to that call.
+
+```lua
+require("rustel").setup({ args = { "--buffer-frames", "2048" } })
+```
+
+Restart Neovim and run `:RustelStart`. An explicit `--buffer-frames` takes
+precedence over the environment variable. The audio device determines which
+buffer sizes it supports.
+
 ## Tests
 
 Run `sh tests/run.sh`. You need Neovim and Python 3.
