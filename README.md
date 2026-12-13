@@ -160,59 +160,15 @@ Active notes use the `RustelActive` highlight group. The default link is `IncSea
 
 ### Environment variables
 
-To request a 2048-frame playback buffer each time you use Neovim, add this line to your `init.lua`.
+Set rustel environment variables with `vim.env` in your `init.lua`.
+The plugin passes Neovim's environment to `rustel play`.
+For example, this line requests a 2048-frame audio buffer.
 
 ```lua
 vim.env.RUSTEL_LIVE_BUFFER_FRAMES = "2048"
 ```
 
-You can also set the buffer size in the plugin's `args`. In the lazy.nvim
-example above, change `opts = {}` to `opts = { args = { "--buffer-frames", "2048" } }`.
-If you configure the plugin with `setup`, add `args` to that call.
-
-```lua
-require("rustel").setup({ args = { "--buffer-frames", "2048" } })
-```
-
-Restart Neovim and run `:RustelStart`. The plugin starts `rustel play` with
-Neovim's environment. An explicit `--buffer-frames` takes precedence over
-`RUSTEL_LIVE_BUFFER_FRAMES`. The audio device determines which sizes it supports.
-
-Set any of these playback variables the same way in `init.lua`. Use a Lua string
-for the value, including numbers.
-
-| Variable | Value | What it controls |
-| --- | --- | --- |
-| `RUSTEL_LIVE_BUFFER_FRAMES` | 32–16384 frames | Requests the playback buffer size. |
-| `RUSTEL_MAX_LIVE_LATENCY_MS` | 50–5000 ms | Sets the latency ceiling. Playback stops if the output buffers more than this. |
-| `RUSTEL_CONFIG_DIR` | Directory | Sets the root for rustel settings and data. |
-| `RUSTEL_SAMPLE_CACHE` | Directory | Selects where rustel caches downloaded samples. |
-| `RUSTEL_SESSION_DIR` | Directory | Selects where `rustel play` saves session tapes. |
-| `RUSTEL_CSOUND_LIBRARY` | Shared library file | Selects the Csound library to load. |
-| `RUSTEL_VST3_PATH` | Directory list, separated like `PATH` | Replaces the standard VST3 search folders. |
-| `RUSTEL_PLUGIN_THREADS` | Worker count | Sets the number of plugin workers per audio output. Use `0` to disable the workers. |
-| `RUSTEL_PLUGIN_AUDIO_THREAD` | Plugin names separated by `;` | Runs the named plugins on the audio thread. |
-| `RUSTEL_DEBUG_CAPTURE` | WAV file path | Writes a mono diagnostic capture before master processing when playback ends. |
-
-For `samples("local:")` in a score, pass `--allow-local-samples` and the sample
-directory in the plugin's `args`.
-
-Other rustel components use the variables below. Set installer variables in
-the shell where you run the installer or `rustelup`.
-
-| Variable | Used by | What it controls |
-| --- | --- | --- |
-| `RUSTEL_LOCAL_SAMPLES` | Trusted sample loader | Sets the fallback directory for a `local:` source with no path. Scores use the local sample directory granted by the host. |
-| `RUSTEL_THEME` | Studio | Selects a theme by name or file path. `--theme` takes precedence. |
-| `RUSTEL_THEME_DIR` | Studio | Selects the directory for user themes. |
-| `RUSTEL_HEADLESS` | Studio | Set to `1` to suppress opening files, folders and URLs on the desktop. |
-| `RUSTEL_NO_UPDATE_CHECK` | Interactive CLI and Studio | Any nonempty value disables the startup update check. |
-| `RUSTEL_DIR` | Installer and rustelup | Sets the installation directory. |
-| `RUSTELUP_REPO` | Installer and rustelup | Selects the GitHub release repository. The default is `tzfm/rustel`. |
-
-For defaults and examples, see the rustel guides for [audio devices](https://github.com/tzfm/rustel/blob/main/docs/hardware.md),
-[plugins](https://github.com/tzfm/rustel/blob/main/docs/plugins.md) and
-[CLI configuration](https://github.com/tzfm/rustel/blob/main/docs/cli.md#configuration).
+Restart Neovim and run `:RustelStart` to use the setting.
 
 ## Tests
 
